@@ -63,3 +63,13 @@ class EvaluationTest(unittest.TestCase):
         self.assertEqual(metrics["hit_rate"], 1.0)
         self.assertEqual(metrics["recall_at_k"], 1.0)
         self.assertGreater(metrics["mrr"], 0)
+
+
+class RerankTest(unittest.TestCase):
+    def test_rerank_prefers_full_coverage(self):
+        from rag_playbook.rerank import rerank
+        docs = {"a": "权限校验与审计日志。", "b": "权限校验。"}
+        chunks = [c for doc_id, text in docs.items() for c in chunk_document(doc_id, text)]
+        results = HybridRetriever(chunks).search("权限校验审计", top_k=2)
+        ranked = rerank("权限校验审计", results, top_k=2)
+        self.assertEqual(ranked[0].chunk.doc_id, "a")
