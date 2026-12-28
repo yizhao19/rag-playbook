@@ -51,3 +51,15 @@ class AnswerAndSseTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EvaluationTest(unittest.TestCase):
+    def test_evaluate_reports_metrics(self):
+        from rag_playbook.evaluation import EvalCase, evaluate
+        docs = {"rag": "混合召回与引用溯源。", "deploy": "Docker 一键部署。"}
+        chunks = [c for doc_id, text in docs.items() for c in chunk_document(doc_id, text)]
+        metrics = evaluate(HybridRetriever(chunks),
+                           [EvalCase("引用溯源怎么做", frozenset({"rag"}))], top_k=2)
+        self.assertEqual(metrics["hit_rate"], 1.0)
+        self.assertEqual(metrics["recall_at_k"], 1.0)
+        self.assertGreater(metrics["mrr"], 0)
