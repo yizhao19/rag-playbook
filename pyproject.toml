@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-playbook"
+version = "0.1.0"
+description = "零依赖的 RAG 工程实践模板：切片、混合召回、引用溯源与 SSE 流式输出"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.setuptools]
+packages = ["rag_playbook"]
