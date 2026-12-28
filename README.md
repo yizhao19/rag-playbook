@@ -73,10 +73,10 @@ python3 examples/run_eval.py
 ## 路线图
 
 - [x] 切片、混合召回、引用溯源、SSE 格式
-- [ ] ONNX 本地嵌入模型接入（替换哈希嵌入占位）
+- [x] ONNX 本地嵌入模型接入（替换哈希嵌入占位）
 - [x] 召回质量评估集（Recall@K / MRR / HitRate）
-- [ ] 重排序（Rerank）
-- [ ] FastAPI 服务化示例与前端引用渲染
+- [x] 重排序（Rerank）
+- [x] FastAPI 服务化示例与前端引用渲染
 
 ## License
 
