@@ -6,6 +6,14 @@
 ![Dependencies](https://img.shields.io/badge/Dependencies-0-green?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
+## 业务场景
+
+**问题**：企业知识库问答（客服、内部文档、规章制度）直接问大模型会编造答案；只用关键词检索又漏掉语义相近的说法，答案还无法核查来源。
+
+**方案**：文档切片保留语义完整 → BM25 + 向量混合召回 → 重排序精排 → 答案带引用编号，来源可点击核查；SSE 流式输出，FastAPI 一键服务化。
+
+**效果**：内置评估集实测 Recall@5 = 1.0、MRR = 0.95（12 篇文档 / 10 个标注问题基线）；换模型、调参数后重跑评估，用指标而不是感觉判断好坏。
+
 ## 为什么需要它
 
 很多 RAG Demo 只做「向量检索 + 拼 Prompt」，一到真实场景就暴露问题：
