@@ -59,11 +59,23 @@ examples/demo.py   端到端示例
 tests/             单元测试
 ```
 
+## 召回质量评估
+
+内置 12 篇文档 + 10 个标注问题的评估集，一条命令跑出基线：
+
+```bash
+python3 examples/run_eval.py
+# Recall@5 = 1.0 / MRR = 0.95 / HitRate = 1.0（小规模基线集）
+```
+
+换嵌入模型、调切片参数、改融合权重后重跑，用指标变化判断改动是否有效。
+
 ## 路线图
 
 - [x] 切片、混合召回、引用溯源、SSE 格式
 - [ ] ONNX 本地嵌入模型接入（替换哈希嵌入占位）
-- [ ] 重排序（Rerank）与召回质量评估集
+- [x] 召回质量评估集（Recall@K / MRR / HitRate）
+- [ ] 重排序（Rerank）
 - [ ] FastAPI 服务化示例与前端引用渲染
 
 ## License
